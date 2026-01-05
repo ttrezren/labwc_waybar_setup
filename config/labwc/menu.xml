@@ -3,7 +3,7 @@
     <menu id="root-menu" label="Openbox 3">
         <item label="Terminal">
             <action name="Execute">
-                <command>foot</command>
+                <command>alacritty</command>
             </action>
         </item>
         <item label="File Manager">

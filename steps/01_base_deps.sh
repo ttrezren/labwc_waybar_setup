@@ -13,15 +13,14 @@ log_step "Step 01: Base Session, Audio & Hardware"
 
 # 1. Definición de Paquetes
 PACKAGES=(
+    "linux-image-rt-amd64"
     "dbus-user-session"
     "libpam-systemd"
     "seatd"
     "libseat1"
     "firmware-realtek"
+    "pipewire"
     "pipewire-audio"
-    "pipewire-pulse"
-    "wireplumber"
-    "libspa-0.2-bluetooth"
     "xdg-user-dirs"
     "bash-completion"
     "htop"

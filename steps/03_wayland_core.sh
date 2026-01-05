@@ -33,7 +33,7 @@ done
 
 # 3. Core Utilities
 CORE_TOOLS=(
-    "foot"
+    "alacritty"
     "fuzzel"
     "swaybg"
     "swaylock"
@@ -67,102 +67,103 @@ done
 
 # 5. Web Browsers (Brave)
 # We check if it is already installed to avoid running the install script every time
-if command -v brave-browser >/dev/null 2>&1; then
-    log_success "Brave Browser is already installed."
-else
-    log_info "Installing Brave Browser (via Official Script)..."
+# if command -v brave-browser >/dev/null 2>&1; then
+#     log_success "Brave Browser is already installed."
+# else
+#     log_info "Installing Brave Browser (via Official Script)..."
     
-    # We disable 'set -e' so a network failure doesn't kill the entire installer
-    set +e
+#     # We disable 'set -e' so a network failure doesn't kill the entire installer
+#     set +e
     
-    # Execute the official installer
-    curl -fsS https://dl.brave.com/install.sh | sh
-    EXIT_CODE=$?
+#     # Execute the official installer
+#     curl -fsS https://dl.brave.com/install.sh | sh
+#     EXIT_CODE=$?
     
-    set -e # Re-enable strict mode
+#     set -e # Re-enable strict mode
 
-    if [ $EXIT_CODE -eq 0 ]; then
-        log_success "Brave Browser installed successfully."
-    else
-        log_warn "Failed to install Brave Browser (Exit Code: $EXIT_CODE)."
-        log_warn "Check internet connection or install manually later."
-    fi
-fi
+#     if [ $EXIT_CODE -eq 0 ]; then
+#         log_success "Brave Browser installed successfully."
+#     else
+#         log_warn "Failed to install Brave Browser (Exit Code: $EXIT_CODE)."
+#         log_warn "Check internet connection or install manually later."
+#     fi
+# fi
 
 # 6. Flatpak Configuration & Multimedia Apps (Interactive)
-log_info "Configuring Flatpak Ecosystem..."
+# log_info "Configuring Flatpak Ecosystem..."
 
 # A) Add Flathub Repo (Prerequisite)
-if flatpak remote-list | grep -q "flathub"; then
-    log_success "Flathub repo already exists."
-else
-    log_info "Adding Flathub repository..."
+# if flatpak remote-list | grep -q "flathub"; then
+#     log_success "Flathub repo already exists."
+# else
+#     log_info "Adding Flathub repository..."
     
-    # Disable strict mode to handle network errors manually
-    set +e
-    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-    RET=$?
-    set -e # Re-enable strict mode
+#     # Disable strict mode to handle network errors manually
+#     set +e
+#     flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+#     RET=$?
+#     set -e # Re-enable strict mode
 
-    if [ $RET -eq 0 ]; then
-        log_success "Flathub repository added."
-    else
-        log_warn "Failed to add Flathub repo (Exit Code: $RET)."
-        log_warn "Skipping Flatpak app installation as repo is missing."
-        # We set a flag to skip the next block
-        FLATHUB_MISSING=true
-    fi
-fi
+#     if [ $RET -eq 0 ]; then
+#         log_success "Flathub repository added."
+#     else
+#         log_warn "Failed to add Flathub repo (Exit Code: $RET)."
+#         log_warn "Skipping Flatpak app installation as repo is missing."
+#         # We set a flag to skip the next block
+#         FLATHUB_MISSING=true
+#     fi
+# fi
 
 # B) Interactive App Installation
-if [ "$FLATHUB_MISSING" != "true" ]; then
+# if [ "$FLATHUB_MISSING" != "true" ]; then
     
-    echo ""
-    echo -e "${Y}Optional Multimedia Apps (Flatpak):${N}"
-    echo "  1. OBS Studio (Screen Recording & Streaming)"
-    echo "  2. Kdenlive (Professional Video Editor)"
+#     echo ""
+#     echo -e "${Y}Optional Multimedia Apps (Flatpak):${N}"
+#     echo "  1. OBS Studio (Screen Recording & Streaming)"
+#     echo "  2. Kdenlive (Professional Video Editor)"
     
-    read -r -p "Do you want to install these multimedia apps? [y/N] " response
+#     read -r -p "Do you want to install these multimedia apps? [y/N] " response
 
-    if [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
+#     if [[ "$response" =~ ^([yY][eE][sS]|[yY])$ ]]; then
         
-        # Helper function to install Flatpaks safely (Internal use only)
-        install_flatpak_safe() {
-            local app_id="$1"
-            local app_name="$2"
+#         # Helper function to install Flatpaks safely (Internal use only)
+#         install_flatpak_safe() {
+#             local app_id="$1"
+#             local app_name="$2"
 
-            if flatpak list | grep -q "$app_id"; then
-                log_success "$app_name is already installed."
-            else
-                log_info "Installing $app_name..."
+#             if flatpak list | grep -q "$app_id"; then
+#                 log_success "$app_name is already installed."
+#             else
+#                 log_info "Installing $app_name..."
                 
-                # Soft Fail Protection
-                set +e
-                flatpak install -y flathub "$app_id"
-                RET=$?
-                set -e
+#                 # Soft Fail Protection
+#                 set +e
+#                 flatpak install -y flathub "$app_id"
+#                 RET=$?
+#                 set -e
 
-                if [ $RET -eq 0 ]; then
-                    log_success "$app_name installed successfully."
-                else
-                    log_warn "Failed to install $app_name (Exit Code: $RET)."
-                    log_warn "You can try manually: 'flatpak install flathub $app_id'"
-                fi
-            fi
-        }
+#                 if [ $RET -eq 0 ]; then
+#                     log_success "$app_name installed successfully."
+#                 else
+#                     log_warn "Failed to install $app_name (Exit Code: $RET)."
+#                     log_warn "You can try manually: 'flatpak install flathub $app_id'"
+#                 fi
+#             fi
+#         }
 
-        # Install the requested apps
-        install_flatpak_safe "com.obsproject.Studio" "OBS Studio"
-        install_flatpak_safe "org.kde.kdenlive" "Kdenlive"
+#         # Install the requested apps
+#         install_flatpak_safe "com.obsproject.Studio" "OBS Studio"
+#         install_flatpak_safe "org.kde.kdenlive" "Kdenlive"
 
-    else
-        log_info "Skipping multimedia apps by user request."
-    fi
-fi
+#     else
+#         log_info "Skipping multimedia apps by user request."
+#     fi
+# fi
 
 # 7. Validation
 log_info "Verifying critical binaries..."
-REQUIRED=("labwc" "swappy" "flatpak")
+# REQUIRED=("labwc" "swappy" "flatpak")
+ REQUIRED=("labwc" "swappy")
 
 for bin in "${REQUIRED[@]}"; do
     if command -v "$bin" >/dev/null 2>&1; then
