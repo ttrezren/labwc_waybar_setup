@@ -33,6 +33,8 @@ done
 
 # 3. Core Utilities
 CORE_TOOLS=(
+    "greetd"
+    "tuigreet"
     "alacritty"
     "fuzzel"
     "swaybg"
